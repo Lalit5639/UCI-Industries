@@ -604,7 +604,7 @@ header .wrap nav{margin-left:auto}
 <h3>कच्चे माल से डिस्पैच तक</h3><br><ol class="six"><li><h3>कच्चे माल की जाँच</h3><p>माल आने पर गुणवत्ता की परख</p></li><li><h3>मिश्रण</h3><p>तय फॉर्मूले के अनुसार</p></li><li><h3>उत्पादन</h3><p>दानेदार, पाउडर या कैरियर रूप</p></li><li><h3>लैब टेस्ट</h3><p>NABL मान्यता प्राप्त लैब में</p></li><li><h3>पैकिंग</h3><p>आपके ब्रांड के बैग में</p></li><li><h3>डिस्पैच</h3><p>लोडिंग और रवानगी</p></li></ol></div></section>
 <section id="order"><div class="wrap"><h2>ऑर्डर कैसे करें</h2><p class="lead">पहली बातचीत से तैयार माल तक, पाँच कदम।</p><ol class="five"><li><h3>प्रोडक्ट चुनें</h3><p>प्रोडक्ट, ग्रेड और मात्रा बताइए</p></li><li><h3>कोटेशन लें</h3><p>रेट, न्यूनतम ऑर्डर और डिलीवरी का समय</p></li><li><h3>डिज़ाइन पक्का करें</h3><p>ब्रांड नाम, लोगो और बैग का लेआउट</p></li><li><h3>उत्पादन और टेस्ट</h3><p>माल तैयार और लैब में जाँच</p></li><li><h3>माल आपके पास</h3><p>आपके ब्रांड में पैक और डिस्पैच</p></li></ol>
 <div class="quote"><div><h3>कोटेशन के लिए ये जानकारी भेजें</h3><ul class="check"><li>प्रोडक्ट और ग्रेड</li><li>अनुमानित मात्रा</li><li>पैकिंग: 50 kg या जंबो</li><li>डिलीवरी का शहर और राज्य</li><li>ब्रांड नाम और लोगो, अगर तैयार हो</li><li>GST और लाइसेंस की जानकारी</li></ul></div>
-<form id="f"><label>प्रोडक्ट<select id="product" name="प्रोडक्ट"><option>PDM</option><option>P.R.O.M</option><option>CMS Fertilizer</option><option>NPK Consortia</option><option>Bio Fertilizers</option><option>Crop Nutrients</option><option>पूरी रेंज</option></select></label><label>ग्रेड<input id="grade" name="ग्रेड"></label>
+<form id="f"><label>कंपनी का नाम<input id="company" name="कंपनी"></label><label>प्रोडक्ट<select id="product" name="प्रोडक्ट"><option>PDM</option><option>P.R.O.M</option><option>CMS Fertilizer</option><option>NPK Consortia</option><option>Bio Fertilizers</option><option>Crop Nutrients</option><option>पूरी रेंज</option></select></label><label>ग्रेड<input id="grade" name="ग्रेड"></label>
 <label>अनुमानित मात्रा<input id="qty" name="मात्रा"></label><label>पैकिंग<select id="pack" name="पैकिंग"><option>50 kg बैग</option><option>जंबो बैग</option></select></label>
 <label>डिलीवरी का शहर और राज्य<input id="city" name="डिलीवरी"></label><label>ब्रांड नाम (अगर तैयार हो)<input id="brand" name="ब्रांड"></label>
 <label>GST नंबर<input id="gst" name="GST"></label><label>लाइसेंस की जानकारी<input id="lic" name="लाइसेंस"></label>
@@ -617,10 +617,37 @@ header .wrap nav{margin-left:auto}
 <footer><div class="wrap"><span>United Chemical Industries</span><span>बैग के चित्र सांकेतिक हैं। अंतिम पैकिंग और ग्रेड ऑर्डर के अनुसार।</span></div></footer>
 <script>
 const f=document.getElementById('f'),a=document.getElementById('send');
-function upd(){const t=['नमस्ते UCI, मुझे कोटेशन चाहिए।'];for(const e of f.elements)if(e.name&&e.value.trim())t.push(e.name+': '+e.value.trim());a.href='https://wa.me/917248444499?text='+encodeURIComponent(t.join('\n'))}
+function field(name){const e=f.elements.namedItem(name);return e&&e.value.trim()?e.value.trim():'-'}
+function upd(){
+  const t=[
+    '*UNITED CHEMICAL INDUSTRIES*',
+    '*COMMERCIAL QUOTATION REQUEST*',
+    '--------------------------------',
+    '*BUYER DETAILS*',
+    'Company : '+field('कंपनी'),
+    'GST No. : '+field('GST'),
+    'License : '+field('लाइसेंस'),
+    '',
+    '*PRODUCT REQUIREMENT*',
+    'Product : '+field('प्रोडक्ट'),
+    'Grade : '+field('ग्रेड'),
+    'Quantity : '+field('मात्रा'),
+    'Packing : '+field('पैकिंग'),
+    '',
+    '*DELIVERY DETAILS*',
+    'Destination : '+field('डिलीवरी'),
+    'Brand / Logo : '+field('ब्रांड'),
+    '',
+    'Kindly share the best commercial offer,',
+    'minimum order quantity and delivery timeline.',
+    '',
+    '_United Chemical Industries - Inquiry_'
+  ];
+  a.href='https://wa.me/917248444499?text='+encodeURIComponent(t.join('\n'));
+}
 f.addEventListener('input',upd);f.addEventListener('submit',e=>e.preventDefault());upd();
 </script>
-<a class="wa-float" href="https://wa.me/917248444499?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%2C%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20UCI%20%E0%A4%AB%E0%A4%BC%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A4%BF%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%9C%E0%A4%B0%20%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%95%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F" target="_blank" rel="noopener" aria-label="WhatsApp पर कोटेशन पूछें">WhatsApp</a>
+<a class="wa-float" href="https://wa.me/917248444499?text=%2AUNITED%20CHEMICAL%20INDUSTRIES%2A%0A%2ACOMMERCIAL%20QUOTATION%20REQUEST%2A%0A--------------------------------%0APlease%20share%20your%20best%20commercial%20offer%2C%20minimum%20order%20quantity%20and%20delivery%20timeline." target="_blank" rel="noopener" aria-label="WhatsApp पर कोटेशन पूछें">WhatsApp</a>
 <script>
 document.querySelectorAll('.who,.prod,.packs figure,.nabl,.quote form,ol li').forEach(function(el){el.classList.add('reveal')});
 if('IntersectionObserver' in window){
