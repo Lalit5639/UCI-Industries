@@ -834,5 +834,41 @@ if('IntersectionObserver' in window){
   setLanguage(localStorage.getItem('uci-language')||'hi');
 })();
 </script>
+<style id="mobile-category-layout">
+@media screen and (max-width:700px){
+  #products .wrap .product-layout{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100% !important;
+    gap:14px !important;
+  }
+  #products .wrap .product-layout>.chips{
+    position:static !important;
+    width:100% !important;
+    max-width:none !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    padding:8px !important;
+  }
+  #products .wrap .product-layout>.chips .chip-wrap{
+    width:100% !important;
+  }
+  #products .wrap .product-layout>.prods{
+    width:100% !important;
+  }
+  #products .wrap .product-layout>.prods>.prod.category-active{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    width:100% !important;
+  }
+  #products .wrap .product-layout>.prods>.prod.category-active .pic{
+    width:100% !important;
+    min-height:260px !important;
+  }
+  #products .wrap .product-layout>.prods>.prod.category-active .info{
+    width:100% !important;
+  }
+}
+</style>
 </body>
 </html>
