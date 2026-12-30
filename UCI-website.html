@@ -317,6 +317,19 @@ footer{background:#091d43}
   .grid3,.stats .wrap,.packs,.ident,.quote,.contact{gap:16px}
 }
 @media(max-width:700px){
+  .product-layout{grid-template-columns:1fr}
+  .product-layout>.chips{
+    position:static;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    padding:8px;
+  }
+  .product-layout .chip-wrap>.chip{
+    min-height:44px;
+    justify-content:center;
+    text-align:center;
+  }
   header .wrap{display:block;padding-block:8px}
   header img{width:96px}
   nav{width:100%;overflow-x:auto;margin-top:6px;padding-bottom:2px}
@@ -352,6 +365,49 @@ footer{background:#091d43}
 }
 .chips{align-items:flex-start;overflow:visible}
 .chip-wrap{position:relative}
+.product-layout{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+.product-layout>.chips{
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:104px;
+  gap:9px;
+  margin:0;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(24,48,92,.08);
+}
+.product-layout>.prods{
+  min-width:0;
+  grid-template-columns:1fr;
+}
+.product-layout>.prods>.prod:not(.category-active){
+  display:none;
+}
+.product-layout .chip-wrap{width:100%}
+.product-layout .chip-wrap>.chip{
+  width:100%;
+  justify-content:flex-start;
+  border-radius:8px;
+  border:1px solid transparent;
+  box-shadow:none;
+  padding:10px 12px;
+}
+.product-layout .chip-wrap>.chip::after{content:none}
+.product-layout .chip-wrap>.chip[aria-expanded="true"]{
+  background:var(--navy);
+  color:#fff;
+  border-color:var(--navy);
+  box-shadow:0 7px 16px rgba(21,58,120,.16);
+}
+.product-layout>.chips .chip-menu{display:none!important}
 .chip-wrap>.chip{
   display:flex;align-items:center;gap:8px;
   border:1px solid #cbd6e8;border-radius:999px;
@@ -532,7 +588,14 @@ if('IntersectionObserver' in window){
 <script>
 (function(){
   var chips=document.querySelector('.chips');
-  if(!chips)return;
+  var prods=document.querySelector('.prods');
+  if(!chips||!prods)return;
+
+  var layout=document.createElement('div');
+  layout.className='product-layout';
+  chips.before(layout);
+  layout.appendChild(chips);
+  layout.appendChild(prods);
 
   chips.querySelectorAll('a').forEach(function(link){
     var target=document.querySelector(link.getAttribute('href'));
@@ -543,38 +606,28 @@ if('IntersectionObserver' in window){
     button.className='chip';
     button.textContent=link.textContent;
     button.setAttribute('aria-expanded','false');
-    var menu=document.createElement('div');
-    menu.className='chip-menu';
-    var item=document.createElement('button');
-    item.type='button';
-    item.textContent=target ? (target.querySelector('h3')?.textContent || link.textContent) : link.textContent;
-    item.addEventListener('click',function(){
-      closeMenus();
-      if(target)openProduct(target);
-    });
-    menu.appendChild(item);
     wrap.appendChild(button);
-    wrap.appendChild(menu);
     button.addEventListener('click',function(e){
       e.stopPropagation();
-      var wasOpen=wrap.classList.contains('open');
-      closeMenus();
-      if(!wasOpen){
-        wrap.classList.add('open');
-        button.setAttribute('aria-expanded','true');
-      }
+      selectCategory(target,button);
     });
     link.replaceWith(wrap);
   });
 
-  function closeMenus(){
-    chips.querySelectorAll('.chip-wrap.open').forEach(function(w){
-      w.classList.remove('open');
-      w.querySelector('.chip').setAttribute('aria-expanded','false');
+  function selectCategory(target,selectedButton){
+    chips.querySelectorAll('.chip').forEach(function(button){
+      var active=button===selectedButton;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-expanded',active?'true':'false');
+    });
+    prods.querySelectorAll('.prod').forEach(function(product){
+      product.classList.toggle('category-active',product===target);
     });
   }
-  document.addEventListener('click',closeMenus);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenus()});
+
+  var firstButton=chips.querySelector('.chip');
+  var firstProduct=prods.querySelector('.prod');
+  if(firstButton&&firstProduct)selectCategory(firstProduct,firstButton);
 
   var modal=document.getElementById('productModal');
   var modalContent=document.getElementById('modalContent');
